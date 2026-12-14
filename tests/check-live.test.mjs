@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 const harness=`
 import fs from 'node:fs';
 const origin='https://capacity-test.invalid';
-const pages=['/','/storage/','/backup/','/streaming/','/units/','/video-guide/','/backup-guide/','/streaming-guide/','/guide/','/about/','/privacy/','/terms/','/contact/'];
+const pages=['/','/storage/','/backup/','/streaming/','/upload/','/units/','/video-guide/','/backup-guide/','/streaming-guide/','/guide/','/about/','/privacy/','/terms/','/contact/'];
 globalThis.fetch=async url=>{
  const path=new URL(url).pathname;let body='',type='text/plain',status=200;
  if(path.endsWith('/')){body='<html lang="ja"><link rel="canonical" href="'+origin+path+'">';type='text/html';}

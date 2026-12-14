@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const origin=process.env.SITE_URL?.replace(/\/$/,'');
 if(!origin||!/^https:\/\/[a-z0-9.-]+$/.test(origin))throw new Error('検証済みSITE_URL（https originのみ）を設定してください。');
-const paths=['/','/storage/','/backup/','/streaming/','/units/','/video-guide/','/backup-guide/','/streaming-guide/','/guide/','/about/','/privacy/','/terms/','/contact/','/robots.txt','/sitemap.xml','/ads.txt','/core.mjs','/app.mjs','/profiles.mjs','/style.css','/favicon.svg'];
+const paths=['/','/storage/','/backup/','/streaming/','/upload/','/units/','/video-guide/','/backup-guide/','/streaming-guide/','/guide/','/about/','/privacy/','/terms/','/contact/','/robots.txt','/sitemap.xml','/ads.txt','/core.mjs','/app.mjs','/profiles.mjs','/upload.mjs','/transfer.mjs','/style.css','/favicon.svg'];
 const errors=[];const hash=s=>createHash('sha256').update(s).digest('hex');
 for(const path of paths){try{
  const response=await fetch(origin+path,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'DigitalCapacityLab-HealthCheck/1.0'}});
@@ -12,7 +12,7 @@ for(const path of paths){try{
  if(path.endsWith('/')){assert.match(response.headers.get('content-type')||'',/text\/html/);assert.match(text,/<html lang="ja">/);assert.doesNotMatch(text,/制作確認版|公開前の設定待ち|noindex/);assert.ok(text.includes(`rel="canonical" href="${origin}${path}"`),'canonical mismatch');}
  if(path==='/robots.txt')assert.ok(text.includes(`Sitemap: ${origin}/sitemap.xml`));
  if(path==='/sitemap.xml')for(const p of paths.filter(x=>x.endsWith('/')))assert.ok(text.includes(`<loc>${origin}${p}</loc>`));
- if(['/core.mjs','/app.mjs','/profiles.mjs','/style.css'].includes(path)){
+ if(['/core.mjs','/app.mjs','/profiles.mjs','/upload.mjs','/transfer.mjs','/style.css'].includes(path)){
   assert.match(response.headers.get('content-type')||'',path.endsWith('.mjs')?/(?:java|ecma)script/:/text\/css/,'asset content type mismatch');
   assert.equal(hash(text),hash(fs.readFileSync(new URL('../src'+path,import.meta.url),'utf8')),'deployed asset differs from tested source: '+path);
  }
