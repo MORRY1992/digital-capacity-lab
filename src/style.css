@@ -36,3 +36,11 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .send-track i.late{background:#ffc17a}
 .send-track span{position:absolute;top:-3px;height:16px;width:2px;background:white}
 @media(max-width:740px){.cards:has(a[href="/upload/"]){grid-template-columns:1fr}.send .panel{padding:16px}.send .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.send .field label{font-size:13px}.send .primary{width:100%}.send .examples button{flex:1 1 auto;font-size:13px;padding:6px 9px}.send .tool-heading{padding:14px 0}.send .lead{font-size:15px}}
+
+.navlinks{flex-wrap:wrap}
+#send-jump{display:none}
+#report{scroll-margin-top:12px}
+@media(max-width:850px){
+  .navlinks{gap:0 8px}
+  #send-jump:not([hidden]){display:block;margin:0 0 14px;padding:10px 12px;background:var(--ink);color:white;border-radius:12px;font-size:14px;text-align:center;text-decoration:none}
+}

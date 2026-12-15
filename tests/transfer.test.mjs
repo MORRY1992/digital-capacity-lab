@@ -46,3 +46,15 @@ test('upload page has no vendor tags, forms stay local and script has no outgoin
  if(html.includes('noindex,nofollow')) assert.doesNotMatch(map,/<loc>/);
  else assert.match(map,/\/upload\//);
 });
+test('visitors can reach the upload tool from guides and the main navigation',()=>{
+ for(const file of ['index','storage/index','video-guide/index','about/index','upload/index']) {
+  const html=fs.readFileSync('dist/'+file+'.html','utf8');
+  assert.match(html,/<nav[^>]*>.*?<a href="\/upload\/">送信時間<\/a>.*?<\/nav>/);
+ }
+ assert.match(fs.readFileSync('dist/upload/index.html','utf8'),/id="send-jump" href="#report" hidden/);
+ assert.match(fs.readFileSync('dist/video-guide/index.html','utf8'),/動画の送信時間を計算/);
+});
+test('a 500 yen monthly saving can be outweighed by upfront cost',()=>{
+ const common={extra:0,discount:0};
+ assert.equal(totalCost({...common,monthly:4500,initial:18000})-totalCost({...common,monthly:5000,initial:0}),6000);
+});

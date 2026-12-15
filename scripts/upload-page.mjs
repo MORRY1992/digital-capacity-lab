@@ -12,13 +12,14 @@ export const uploadPage = `<div class="wrap send">
 <section class="tool-heading">
 <p class="eyebrow">04 / UPLOAD</p>
 <h1>動画の送信、あと何分？</h1>
-<p class="lead">原本と軽量版を比べて、締切までに送れる方法を探します。</p>
+<p class="lead">動画のアップロード時間を、原本と軽量版で比較します。軽量版は書き出しの時間も含めます。</p>
 <div class="examples" aria-label="入力例">
 <button class="secondary-button" data-example>旅の素材 10 GB</button>
 <button class="secondary-button" data-example>短い動画 150 MB</button>
 <button class="secondary-button" data-example>納品用 2 GB</button>
 </div>
 </section>
+<a id="send-jump" href="#report" hidden></a>
 <noscript>計算にはJavaScriptが必要です。</noscript>
 <div class="workspace">
 <form class="panel" id="send-form" autocomplete="off">
@@ -56,7 +57,7 @@ ${number('alternate','比較する上り（Mbps）',100,0.01,100000)}
 <div class="workspace">${charges('a','現在のまま')}${charges('b','乗り換え候補')}</div>
 <button type="submit" class="primary">支払総額を比較する</button>
 <p id="cost-result" role="status"></p></form>
-<p>24か月総額 ＝ 月額平均 × 24 ＋ 初期費用 ＋ その他の総額 − 割引総額。入力した費用だけの比較です。</p>
+<p>24か月総額 ＝ 月額平均 × 24 ＋ 初期費用 ＋ その他の総額 − 割引総額。入力した費用だけの比較です。例えば月額が500円下がっても、初期費用が18,000円かかれば、ほかの条件が同じなら24か月で6,000円高くなります。</p>
 <p>確認例　<a href="https://www.au.com/internet/mansion/typeG/" rel="noreferrer">au公式の速度に関する注意</a> ／ <a href="https://www.au.com/support/service/internet/procedure/contract/cancel/" rel="noreferrer">解約時の費用</a>（通常の参考リンク）</p>
 </details>
 <section class="callout"><h2>10 GBを30分で送りたいとき</h2>

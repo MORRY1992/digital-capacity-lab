@@ -15,6 +15,7 @@ function signal(name) {
 function calculate(user=false) {
   calculated = false;
   el('report').hidden = true;
+  el('send-jump').hidden = true;
   render('send-error','');
   try {
     const v = values(form);
@@ -55,6 +56,8 @@ function calculate(user=false) {
       r.light < r.seconds ? '原本が必須でなければ、軽量版を先に送れるか相手に確認しましょう。' :
       '今の回線ではどちらも余裕がありません。必要な本数に絞るか、締切を相談しましょう。');
     el('report').hidden = false;
+    render('send-jump','原本 '+duration(r.original)+' ・ '+verdict(r.original)+' ↓');
+    el('send-jump').hidden = false;
     if (user) {
       calculated = true;
       signal('upload_complete');
@@ -67,6 +70,7 @@ function calculate(user=false) {
 function clear() {
   calculated = false;
   el('report').hidden = true;
+  el('send-jump').hidden = true;
   render('handover','');
   render('send-error','条件が変わりました。もう一度計算してください。');
 }
