@@ -13,3 +13,34 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .capacity-period dl div { display:flex; justify-content:space-between; align-items:baseline; gap:10px; border-bottom:1px solid #adbfba; padding:8px 0; }
 .capacity-period dd { margin:0; text-align:end; font-variant-numeric:tabular-nums; }
 .capacity-period dl div:last-child { border-block-start:2px solid #597671; font-weight:750; }
+
+/* Transfer time and optional household comparison */
+.cards:has(a[href="/upload/"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.send .examples{display:flex;flex-wrap:wrap;gap:8px}
+.send .examples button{padding:8px 12px;min-height:44px;font-size:14px}
+.send .workspace{padding-bottom:20px}
+.send .hint,.send form p,.send form a{font-size:14px}
+.send .hint,.send details p,.send form p:not(:empty){margin:16px 0}
+.send form#send-form>p:first-child{margin-top:0}
+.send #send-error{color:#a51c31}
+.send .field{grid-column:auto}
+.send .result{position:static}
+.send .panel summary{font-weight:700;cursor:pointer}
+.send fieldset{min-width:0;margin:0}
+.send legend{font-weight:700;margin-bottom:10px}
+.send #cost-result{font-weight:700;color:var(--green)}
+.send .result strong{display:block;color:#c4f7de;font-size:16px}
+#send-bars>div>div:first-child{display:flex;justify-content:space-between;gap:0 6px;flex-wrap:wrap;font-size:14px}
+.send-track{height:10px;position:relative;border-radius:5px;background:#425873;margin:6px 0 16px}
+.send-track i{display:block;height:100%;background:#76e1c1;border-radius:5px}
+.send-track i.late{background:#ffc17a}
+.send-track span{position:absolute;top:-3px;height:16px;width:2px;background:white}
+@media(max-width:740px){.cards:has(a[href="/upload/"]){grid-template-columns:1fr}.send .panel{padding:16px}.send .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.send .field label{font-size:13px}.send .primary{width:100%}.send .examples button{flex:1 1 auto;font-size:13px;padding:6px 9px}.send .tool-heading{padding:14px 0}.send .lead{font-size:15px}}
+
+.navlinks{flex-wrap:wrap}
+#send-jump{display:none}
+#report{scroll-margin-top:12px}
+@media(max-width:850px){
+  .navlinks{gap:0 8px}
+  #send-jump:not([hidden]){display:block;margin:0 0 14px;padding:10px 12px;background:var(--ink);color:white;border-radius:12px;font-size:14px;text-align:center;text-decoration:none}
+}

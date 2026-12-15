@@ -1,3 +1,4 @@
+import {validSize} from './transfer.mjs';
 import {initProfiles} from './profiles.mjs';
 import {media,backup,streaming,format,numeric,averageBitrate,backupFragment,readBackupFragment} from './core.mjs';
 const form=document.querySelector('#calculator');
@@ -57,6 +58,7 @@ function calculate(){
   const v=Object.fromEntries(new FormData(form));const r=media(v);
   const share=r.total?r.video/r.total*100:0;
   result.innerHTML=big('写真＋動画の推定容量',r.total)+`<div class="bar" aria-hidden="true"><span style="width:${share}%"></span><span style="width:${r.total?100-share:0}%"></span></div>`+rows([['動画',format(r.video)],['写真',format(r.photo)],['合計ビットレート',r.totalRate.toLocaleString('ja-JP',{maximumFractionDigits:3})+' Mb/s']])+formula(`${r.totalRate} Mb/s × ${Number(v.minutes)*60}秒 × ${Number(v.count)}本 ÷ 8 ＋ 写真${Number(v.photos)}枚 × ${Number(v.size)} ${v.photoUnit}`)+`<p>固定の条件から求めた目安です。コンテナ等の追加分や実際の可変ビットレートの変動は反映しません。</p><a href="/backup/${backupFragment(r.total)}" style="color:#d7e5ff">この容量を引き継いでバックアップを計算 →</a><p>合計容量のみを次のページに引き継ぎます。</p>`;
+  if(validSize(r.total)) result.innerHTML += `<p><a href="/upload/${backupFragment(r.total)}">この容量の送信時間を計算する →</a></p>`;
   result.innerHTML += storageProjection(r);
  }else if(tool==='backup'){
   const v=Object.fromEntries(new FormData(form));v.destinations=Array.from({length:Number(v.copies)},(_,i)=>({capacity:value('dest'+i),unit:value('destUnit'+i)}));const r=backup(v);
