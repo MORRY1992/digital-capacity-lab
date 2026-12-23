@@ -8,18 +8,23 @@ const values = f => Object.fromEntries(new FormData(f));
 const fields = ['amount','unit','speed','deadline','ratio','prep','alternate'];
 const examples = [[10,'GB',20,30,25,14,100],[150,'MB',10,5,50,1,30],[2,'GB',8,20,40,3,40]];
 let calculated = false;
+const clearConditions = () => ['send-amount','send-speed','send-deadline'].forEach(id=>render(id,''));
 // Page-local signals only. No transport, storage, identity or form values.
 function signal(name) {
   document.dispatchEvent(new CustomEvent('capacity:'+name));
 }
 function calculate(user=false) {
   calculated = false;
+  clearConditions();
   el('report').hidden = true;
   el('send-jump').hidden = true;
   render('send-error','');
   try {
     const v = values(form);
     const r = transfer(v);
+    render('send-amount','合計容量：'+Number(v.amount).toLocaleString('ja-JP')+' '+v.unit);
+    render('send-speed','平均上り：'+Number(v.speed).toLocaleString('ja-JP')+' Mbps');
+    render('send-deadline','残り時間：'+Number(v.deadline).toLocaleString('ja-JP')+' 分');
     const rows = [['原本',r.original],['軽量版＋書き出し',r.light],['別の速度で原本',r.compare]];
     const longest = Math.max(r.seconds, ...rows.map(([,s])=>s));
     const scale = x => (x / longest * 100) + '%';
@@ -69,6 +74,7 @@ function calculate(user=false) {
 }
 function clear() {
   calculated = false;
+  clearConditions();
   el('report').hidden = true;
   el('send-jump').hidden = true;
   render('handover','');

@@ -40,7 +40,9 @@ ${number('alternate','比較する上り（Mbps）',100,0.01,100000)}
 <a href="/storage/">撮影時間や写真の枚数から容量を調べる →</a>
 </form>
 <section class="panel result" id="report" tabindex="-1" aria-live="polite" hidden>
-<h2 id="send-head"></h2><div class="big" id="send-main"></div>
+<h2 id="send-head"></h2>
+<div aria-label="今回の計算条件"><p id="send-amount"></p><p id="send-speed"></p><p id="send-deadline"></p></div>
+<p>一定速度での試算。再送・接続準備・送信先の処理時間は含みません。</p><div class="big" id="send-main"></div>
 <p class="secondary" id="send-rate"></p>
 <div id="send-bars"></div>
 <p>白い縦線が締切です。オレンジは時間を超える場合です。</p>
